@@ -1,0 +1,121 @@
+type UpdateCourseInput = 
+ record {
+   category: text;
+   description: text;
+   title: text;
+ };
+type Timestamp = int;
+type PublishStatus = 
+ variant {
+   draft;
+   published;
+ };
+type EnquiryId = nat;
+type Enquiry = 
+ record {
+   courseId: opt nat;
+   email: text;
+   id: EnquiryId;
+   isRead: bool;
+   message: text;
+   name: text;
+   phone: text;
+   submittedAt: Timestamp;
+ };
+type CreateEnquiryInput = 
+ record {
+   courseId: opt nat;
+   email: text;
+   message: text;
+   name: text;
+   phone: text;
+ };
+type CreateCourseInput = 
+ record {
+   category: text;
+   description: text;
+   title: text;
+ };
+type CourseId = nat;
+type Course = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: CourseId;
+   publishStatus: PublishStatus;
+   title: text;
+ };
+type ApiError = 
+ variant {
+   notFound: text;
+   unauthorized: text;
+   validationError: text;
+ };
+service : {
+  __adminState: () -> (reserved) query;
+  __courseState: () -> (reserved) query;
+  __courses: (io: opt nat, count: opt nat) -> (vec Course) query;
+  __enquiries: (io: opt nat, count: opt nat) -> (vec Enquiry) query;
+  __enquiryState: () -> (reserved) query;
+  adminCreateCourse: (token: text, input: CreateCourseInput) ->
+   (variant {
+      err: ApiError;
+      ok: Course;
+    });
+  adminDeleteCourse: (token: text, id: CourseId) ->
+   (variant {
+      err: ApiError;
+      ok;
+    });
+  adminDeleteEnquiry: (token: text, id: EnquiryId) ->
+   (variant {
+      err: ApiError;
+      ok;
+    });
+  adminGetAllCourses: (token: text) ->
+   (variant {
+      err: ApiError;
+      ok: vec Course;
+    });
+  adminGetAllEnquiries: (token: text) ->
+   (variant {
+      err: ApiError;
+      ok: vec Enquiry;
+    });
+  adminLogin: (email: text, passwordHash: text) ->
+   (variant {
+      err: ApiError;
+      ok: text;
+    });
+  adminMarkEnquiryRead: (token: text, id: EnquiryId, isRead: bool) ->
+   (variant {
+      err: ApiError;
+      ok;
+    });
+  adminTogglePublishStatus: (token: text, id: CourseId) ->
+   (variant {
+      err: ApiError;
+      ok: Course;
+    });
+  adminUpdateCourse: (token: text, id: CourseId, input: UpdateCourseInput) ->
+   (variant {
+      err: ApiError;
+      ok: Course;
+    });
+  adminValidateToken: (token: text) -> (variant {
+                                          err: ApiError;
+                                          ok;
+                                        });
+  createEnquiry: (input: CreateEnquiryInput) ->
+   (variant {
+      err: ApiError;
+      ok: Enquiry;
+    });
+  getCourseById: (id: CourseId) ->
+   (variant {
+      err: ApiError;
+      ok: Course;
+    }) query;
+  getPublishedCourses: () -> (vec Course) query;
+}

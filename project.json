@@ -1,0 +1,20 @@
+{
+  "overview": "Skiltrix Academy website with public course listings, an enquiry form, and a full admin panel for managing courses and enquiries.",
+  "features": [
+    "Public homepage with hero section and course listings",
+    "Course search and filter by category",
+    "Enquiry form with name, email, phone, course selection, and message",
+    "Admin login and protected dashboard",
+    "Admin course management: create, edit, delete, publish courses",
+    "Admin enquiry viewer with full details and read/unread status"
+  ],
+  "category": "education",
+  "tags": [
+    "academy",
+    "courses",
+    "education",
+    "admin-panel",
+    "it-training"
+  ],
+  "last_updated": "2026-06-14T16:49:34.427Z"
+}

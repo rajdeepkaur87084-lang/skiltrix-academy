@@ -1,0 +1,83 @@
+// Version: 4.0.0
+type CourseId__793587 = Nat;
+type Course__150154479 =
+  {
+    category : Text;
+    createdAt : Int;
+    description : Text;
+    id : Nat;
+    publishStatus : {#draft; #published};
+    title : Text
+  };
+type Course__321233390 =
+  {
+    category : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : CourseId__793587;
+    publishStatus : PublishStatus__806229490;
+    title : Text
+  };
+type EnquiryId__725916881 = Nat;
+type Enquiry__302813802 =
+  {
+    courseId : ?Nat;
+    email : Text;
+    id : EnquiryId__725916881;
+    isRead : Bool;
+    message : Text;
+    name : Text;
+    phone : Text;
+    submittedAt : Timestamp__301639476
+  };
+type Enquiry__536612372 =
+  {
+    courseId : ?Nat;
+    email : Text;
+    id : Nat;
+    isRead : Bool;
+    message : Text;
+    name : Text;
+    phone : Text;
+    submittedAt : Int
+  };
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__684760129 =
+  {
+    adminState : {var adminEmail : Text; var adminPasswordHash : Text};
+    courseState : {var nextCourseId : Nat};
+    courses : List__560604548<Course__150154479>;
+    enquiries : List__560604548<Enquiry__536612372>;
+    enquiryState : {var nextEnquiryId : Nat}
+  };
+type OldActor__922124967 = {};
+type PublishStatus__806229490 = {#draft; #published};
+type Timestamp__301639476 = Int;
+{
+  "20260614_000000_Init" : OldActor__922124967 -> NewActor__684760129
+}
+actor  {
+  stable adminState : {var adminEmail : Text; var adminPasswordHash : Text};
+  stable courseState : {var nextCourseId : Nat};
+  stable courses :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Course__321233390]];
+      var elementIndex : Nat__1040412405
+    };
+  stable enquiries :
+    {
+      var blockIndex : Nat__1040412405;
+      var blocks : [var [var ?Enquiry__302813802]];
+      var elementIndex : Nat__1040412405
+    };
+  stable enquiryState : {var nextEnquiryId : Nat}
+};
